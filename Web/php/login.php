@@ -1,5 +1,21 @@
 <?php
 session_start();
+header('Content-Type: application/json; charset=utf-8');
+
+// 1. Comprobar si sigue bloqueado por intentos fallidos previos
+if (isset($_SESSION['bloqueo_hasta'])) {
+    $restante = $_SESSION['bloqueo_hasta'] - time();
+    if ($restante > 0) {
+        echo json_encode([
+            'status' => 'blocked',
+            'seconds' => $restante
+        ]);
+        exit();
+    } else {
+        unset($_SESSION['bloqueo_hasta']);
+        $_SESSION['intentos_fallidos'] = 0;
+    }
+}
 
 $host = 'localhost';
 $db   = 'eklipse_db'; // Cambiar por el nombre de la base de datos
@@ -17,12 +33,14 @@ $options = [
 try {
     $pdo = new PDO($dsn, $user, $pass, $options);
 } catch (PDOException $e) {
-    die("Error de conexión: " . $e->getMessage());
+    http_response_code(500);
+    echo json_encode(['status' => 'error', 'msg' => 'Error de conexión con la base de datos']);
+    exit();
 }
 
 // 2. Recoger datos del formulario
-$usuario = $_POST['usuario'];
-$password = $_POST['password'];
+$usuario = $_POST['usuario'] ?? '';
+$password = $_POST['password'] ?? '';
 
 // 3. Consulta preparada para evitar inyección SQL
 $stmt = $pdo->prepare("SELECT id, usuario, password FROM usuarios WHERE usuario = ?");
@@ -30,18 +48,32 @@ $stmt->execute([$usuario]);
 $fila = $stmt->fetch();
 
 // 4. Comprobar si existe el usuario y coincide la contraseña
-if ($fila) {
-    // Si en vuestra BD guardáis contraseñas en texto plano:
-    if ($password === $fila['password']) { 
-    // (Nota: si usáis password_hash(), cambia la línea de arriba por: if (password_verify($password, $fila['password'])) )
-        $_SESSION['usuario'] = $fila['usuario'];
-        header("Location: intranet.php");
-        exit();
-    }
+if ($fila && $password === $fila['password']) {
+    $_SESSION['intentos_fallidos'] = 0;
+    unset($_SESSION['bloqueo_hasta']);
+    $_SESSION['usuario'] = $fila['usuario'];
+
+    echo json_encode(['status' => 'success']);
+    $pdo = null;
+    exit();
 }
 
-// Si falla el usuario o la contraseña:
-echo "<script>alert('Usuario o contraseña incorrectos'); window.location.href='login.html';</script>";
+// 5. Si falla el usuario o la contraseña, sumar intento
+$_SESSION['intentos_fallidos'] = ($_SESSION['intentos_fallidos'] ?? 0) + 1;
+
+if ($_SESSION['intentos_fallidos'] >= 3) {
+    $_SESSION['bloqueo_hasta'] = time() + 30;
+    echo json_encode([
+        'status' => 'blocked',
+        'seconds' => 30
+    ]);
+} else {
+    $quedan = 3 - $_SESSION['intentos_fallidos'];
+    echo json_encode([
+        'status' => 'error',
+        'msg' => "Usuario o contraseña incorrectos. Te quedan $quedan intento(s)."
+    ]);
+}
 
 $pdo = null;
 ?>

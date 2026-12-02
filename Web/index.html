@@ -9,27 +9,32 @@
 </head>
 
 <body>
-    <!-- Barra superior estilizada con flex en tu CSS -->
     <header>
-        <div class="brand">
-            <span>ECLIPSE</span>
-            <small>Intranet — Hola, <?php echo htmlspecialchars($_SESSION['usuario']); ?></small>
+        <div class="header-top">
+            <div class="brand">
+                <span>ECLIPSE</span>
+                <small>Intranet — Hola,
+                    <?php echo htmlspecialchars($_SESSION['usuario']); ?>
+                </small>
+            </div>
+            <div class="session-actions">
+                <a href="logout.php">Cerrar sesión</a>
+            </div>
         </div>
-        <nav>
-            <a href="logout.php">Cerrar sesión</a>
+
+        <nav class="header-links">
+            <a href="welcome.php" class="innerlink">Página de inicio</a>
+            <a href="[http://192.168.0.2](http://192.168.0.2)" class="innerlink">Página de GLPI</a>
         </nav>
     </header>
 
-    <!-- Contenedor principal centrado con .wrap -->
     <main class="wrap">
         
-        <!-- Tarjeta de bienvenida -->
         <div class="card">
-            <h1>Bienvenido a la Intranet</h1>
-            <p class="meta">Esta es la página principal de la intranet.</p>
+            <h1>Página de datos</h1>
+            <p class="meta">Esta es la página de visualización de datos.</p>
         </div>
 
-        <!-- Distribución en 2 columnas con .grid -->
         <div class="grid">
             
             <!-- Columna 1: Tabla de datos -->
