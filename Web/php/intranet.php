@@ -1,12 +1,12 @@
 <?php
 session_start();
 
-// Si no ha hecho login, lo mandamos de vuelta a login.html
+// login gabe, buetla login.html - ra
 if (!isset($_SESSION['usuario'])) {
     header("Location: login.html");
     exit();
 }
 
-// Cargamos la vista HTML externa
+// HTML kanpoko ikuspegia kargatzen dugu
 require '..\index.html';
 ?>

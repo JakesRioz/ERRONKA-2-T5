@@ -13,46 +13,46 @@
         <div class="header-top">
             <div class="brand">
                 <span>EKLIPSE</span>
-                <small>Intranet — Hola,
+                <small>Intranet — Kaixo,
                     <?php echo htmlspecialchars($_SESSION['usuario']); ?>
                 </small>
             </div>
             <div class="session-actions">
-                <a href="logout.php">Cerrar sesión</a>
+                <a href="logout.php">Saioa itxi</a>
             </div>
         </div>
 
         <nav class="header-links">
-            <a href="welcome.php" class="innerlink">Página de inicio</a>
-            <a href="[http://192.168.0.2](http://192.168.0.2)" class="innerlink">Página de GLPI</a>
+            <a href="welcome.php" class="innerlink">Datuen orria</a>
+            <a href="[http://192.168.0.2](http://192.168.0.2)" class="innerlink">GLPI orria</a>
         </nav>
     </header>
 
     <main class="wrap">
         
         <div class="card">
-            <h1>Página de datos</h1>
-            <p class="meta">Esta es la página de visualización de datos.</p>
+            <h1>Datuen orria</h1>
+            <p class="meta">Orri hau datuak ikusteko orria da.</p>
         </div>
 
         <div class="grid">
             
             <!-- Columna 1: Tabla de datos -->
             <div class="card">
-                <h2>All data in table</h2>
+                <h2>Datuen taula</h2>
                 <div id="idTotalGet"></div>
             </div>
 
             <!-- Columna 2: Formulario para añadir -->
             <div class="card" id="idTotalAdd">
-                <h2>Add new entry</h2>
+                <h2>Datu berriak sartu</h2>
                 <label for="inEguna">Eguna:</label>
                 <input type="text" id="inEguna" placeholder="Ej: Astelehena">
 
                 <label for="inDirua">Dirua:</label>
                 <input type="number" step="0.01" id="inDirua" placeholder="Ej: 150.50">
 
-                <button type="button" id="btnAdd" class="btn">Add</button>
+                <button type="button" id="btnAdd" class="btn">Gehitu</button>
             </div>
 
         </div>

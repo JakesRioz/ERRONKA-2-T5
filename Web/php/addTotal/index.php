@@ -16,7 +16,7 @@ try {
     $pdo = new PDO($dsn, $user, $pass, $options);
 } catch (PDOException $e) {
     header('Content-Type: application/json; charset=utf-8');
-    echo json_encode(['msg' => 'Error de conexión: ' . $e->getMessage()]);
+    echo json_encode(['msg' => 'Konexio arazoak: ' . $e->getMessage()]);
     exit;
 }
 
@@ -31,9 +31,9 @@ $stmt->execute();
 
 $rowsAffected = $stmt->rowCount();
 if ($rowsAffected > 0) {
-    $returnValue = ['msg' => "Registro añadido correctamente."];
+    $returnValue = ['msg' => "Erregistroa ondo gehituta."];
 } else {
-    $returnValue = ['msg' => "No se pudo añadir el registro."];
+    $returnValue = ['msg' => "Ez da erregistroa gehitu izan."];
 }
 
 header('Content-Type: application/json; charset=utf-8');

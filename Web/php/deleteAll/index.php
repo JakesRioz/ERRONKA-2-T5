@@ -17,7 +17,7 @@ try {
     $pdo = new PDO($dsn, $user, $pass, $options);
 } catch (PDOException $e) {
     header('Content-Type: application/json; charset=utf-8');
-    echo json_encode(['msg' => 'Error de conexión: ' + $e->getMessage()]);
+    echo json_encode(['msg' => 'Konexio arazoak: ' . $e->getMessage()]);
     exit;
 }
 
@@ -31,9 +31,9 @@ $stmt->execute();
 
 $rowsAffected = $stmt->rowCount();
 if ($rowsAffected > 0) {
-    $returnValue = ['msg' => "Registro #" . $param->id . " eliminado correctamente."];
+    $returnValue = ['msg' => "Erregistro #" . $param->id . " arrakastaz ezabatuta."];
     } else {
-    $returnValue = ['msg' => "No se encontró ningún registro con el ID " . $param->id . "."];} 
+    $returnValue = ['msg' => "Ez da ID " . $param->id . " duen erregistroa aurkitu."];} 
 
 header('Content-Type: application/json; charset=utf-8');
 echo json_encode($returnValue);

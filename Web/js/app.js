@@ -16,11 +16,11 @@ function getAll() {
                 const ul = document.getElementById("idGuztira");
 
                 for (var i = 0; i < response.data.length; i++) {
-                    document.getElementById('idGuztira').innerHTML += "<li> <strong># " + response.data[i].id + "</strong> | Eguna: " + response.data[i].eguna + " | Dirua: " + response.data[i].dirua + "€<button class='btnEdit' type='button' onclick='editEntry(" + response.data[i].id + ")'> Editar </button> <button class='btnDelete' type='button' onclick='deleteEntry(" + response.data[i].id + ")'> Quitar </button></li>";
+                    document.getElementById('idGuztira').innerHTML += "<li> <strong># " + response.data[i].id + "</strong> | Eguna: " + response.data[i].eguna + " | Dirua: " + response.data[i].dirua + "€<button class='btnEdit' type='button' onclick='editEntry(" + response.data[i].id + ")'> Editatu </button> <button class='btnDelete' type='button' onclick='deleteEntry(" + response.data[i].id + ")'> Kendu </button></li>";
                 }
             }
         })
-        .catch(err => alert("Error de red: " + err));
+        .catch(err => alert("Sare errorea: " + err));
 }
 
 // 2. AÑADIR NUEVO DATO
@@ -29,7 +29,7 @@ function addEntry() {
     const dirua = document.getElementById("inDirua").value.trim();
 
     if (!eguna || !dirua) {
-        alert("Rellena todos los campos");
+        alert("Kanpoak bete.");
         return;
     }
 
@@ -56,7 +56,7 @@ function addEntry() {
 
 // 3. QUITAR DATO
 function deleteEntry(id) {
-    if (!confirm("¿Eliminar el registro #" + id + "?")) return;
+    if (!confirm("¿Erregistro #" + id + " ezabatu nahi duzu?")) return;
 
     var paramData = {
         'id': id
@@ -79,13 +79,13 @@ function deleteEntry(id) {
 
 // 4. EDITAR DATO
 function editEntry(id) {
-    const newEguna = prompt("Introduce el nuevo valor para 'eguna':");
+    const newEguna = prompt("'eguna'rentzat balio berdina idatzi:");
     if (newEguna === null) return;
-    const newDirua = prompt("Introduce el nuevo valor para 'dirua':");
+    const newDirua = prompt("'dirua'rentzat balio berdina idatzi:");
     if (newDirua === null) return;
 
     if (newEguna.trim() === "" && newDirua.trim() === "") {
-        alert("No has introducido ningún dato para modificar.");
+        alert("Ez duzu daturik sartu aldatzeko.");
         return;
     }
 

@@ -17,7 +17,7 @@ try {
     $pdo = new PDO($dsn, $user, $pass, $options);
 } catch (PDOException $e) {
     header('Content-Type: application/json; charset=utf-8');
-    echo json_encode(['msg' => 'Error de conexión: ' . $e->getMessage()]);
+    echo json_encode(['msg' => 'Konexio arazoak: ' . $e->getMessage()]);
     exit;
 }
 
@@ -49,9 +49,9 @@ $stmt->execute();
 
 $rowsAffected = $stmt->rowCount();
 if ($rowsAffected > 0) {
-    $returnValue = ['msg' => "Registro editado correctamente."];
+    $returnValue = ['msg' => "Erregistroa eguneratuta."];
 } else {
-    $returnValue = ['msg' => "No se pudo editar el registro."];
+    $returnValue = ['msg' => "Ez da erregistroa eguneratu izan."];
 }
 
 header('Content-Type: application/json; charset=utf-8');

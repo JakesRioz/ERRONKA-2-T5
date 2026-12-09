@@ -2,7 +2,7 @@
 session_start();
 header('Content-Type: application/json; charset=utf-8');
 
-// 1. Comprobar si sigue bloqueado por intentos fallidos previos
+// 1. Saiakera okerrengatik blokeatuta dagoen begiratu
 if (isset($_SESSION['bloqueo_hasta'])) {
     $restante = $_SESSION['bloqueo_hasta'] - time();
     if ($restante > 0) {
@@ -18,7 +18,7 @@ if (isset($_SESSION['bloqueo_hasta'])) {
 }
 
 $host = 'localhost';
-$db   = 'eklipse_db'; // Cambiar por el nombre de la base de datos
+$db   = 'eklipse_db'; // Datu basearen izenarekin aldatu
 $user = 'root';
 $pass = '';
 $charset = 'utf8mb4';
@@ -38,16 +38,16 @@ try {
     exit();
 }
 
-// 2. Recoger datos del formulario
+// 2. Formularioaren datuak jaso
 $usuario = $_POST['usuario'] ?? '';
 $password = $_POST['password'] ?? '';
 
-// 3. Consulta preparada para evitar inyección SQL
+// 3. SQL kontsulta prestatzen dugu erabiltzailea eta pasahitza egiaztatzeko
 $stmt = $pdo->prepare("SELECT id, usuario, password FROM usuarios WHERE usuario = ?");
 $stmt->execute([$usuario]);
 $fila = $stmt->fetch();
 
-// 4. Comprobar si existe el usuario y coincide la contraseña
+// 4. Erabiltzaile eta pasahitza egiaztatu
 if ($fila && $password === $fila['password']) {
     $_SESSION['intentos_fallidos'] = 0;
     unset($_SESSION['bloqueo_hasta']);
@@ -58,7 +58,7 @@ if ($fila && $password === $fila['password']) {
     exit();
 }
 
-// 5. Si falla el usuario o la contraseña, sumar intento
+// 5. Erabiltzaile edo pasahitza okerra bada, saiakera okerren kontagailua handitu eta blokeoa kudeatu
 $_SESSION['intentos_fallidos'] = ($_SESSION['intentos_fallidos'] ?? 0) + 1;
 
 if ($_SESSION['intentos_fallidos'] >= 3) {
