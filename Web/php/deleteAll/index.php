@@ -1,5 +1,4 @@
 <?php
-header('Content-Type: application/json; charset=utf-8');
 
 $host = 'localhost';
 $db   = 'eklipse_db';
@@ -16,15 +15,26 @@ $options = [
 
 try {
     $pdo = new PDO($dsn, $user, $pass, $options);
-
-    $id = $_POST['id'] ?? 0;
-
-    $stmt = $pdo->prepare("DELETE FROM egunerokoa WHERE id = ?");
-    $stmt->execute([$id]);
-
-    echo json_encode(['msg' => 'success']);
-} catch (\PDOException $e) {
-    http_response_code(500);
-    echo json_encode(['msg' => 'error']);
+} catch (PDOException $e) {
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(['msg' => 'Error de conexión: ' + $e->getMessage()]);
+    exit;
 }
+
+$raw = stripslashes($_POST['param']);
+$param = json_decode($raw);
+
+$sql = "DELETE FROM egunerokoa WHERE id = ?";
+$stmt = $pdo->prepare($sql);
+$stmt->bindParam(1, $param->id, PDO::PARAM_INT);
+$stmt->execute();
+
+$rowsAffected = $stmt->rowCount();
+if ($rowsAffected > 0) {
+    $returnValue = ['msg' => "Registro #" . $param->id . " eliminado correctamente."];
+    } else {
+    $returnValue = ['msg' => "No se encontró ningún registro con el ID " . $param->id . "."];} 
+
+header('Content-Type: application/json; charset=utf-8');
+echo json_encode($returnValue);
 ?>

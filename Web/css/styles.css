@@ -1,118 +1,167 @@
 body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: radial-gradient(circle at top right, #3b0764 0%, #090412 60%);
-    color: #f5f3ff;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 14px;
+    background-color: #808080;
+    color: #222222;
     margin: 0;
-    min-height: 100vh;
+}
+
+#idGuztira {
+    list-style: none;
+    padding: 0;
+}
+
+#idGuztira li {
+    display: flex;
+}
+
+a {
+    color: #e8e800;
 }
 
 header {
-    background: rgba(18, 8, 36, .9);
-    padding: 15px 0;
-    border-bottom: 2px solid #7e22ce;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
+    background-color: #001D82;
+    color: #808080;
+    border-bottom: 4px solid #e8e800;
 }
 
 .header-top {
+    max-width: 960px;
+    margin: 0 auto;
     display: flex;
     justify-content: space-between;
-    padding: 0 40px;
-    border-bottom: 1px solid #7e22ce;
-    width: 100%;
     align-items: center;
+    padding: 12px 15px;
     box-sizing: border-box;
 }
 
 .brand {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+    font-size: 18px;
     font-weight: bold;
-    letter-spacing: 2px;
-    box-sizing: border-box;
 }
 
 .brand small {
-    color: #f59e0b
+    font-size: 11px;
+    font-weight: normal;
+    color: #ffdd77;
+    border-left: 1px solid #557799;
+    padding-left: 10px;
 }
 
 nav a {
-    color: #e9d5ff;
+    color: #ffffff;
     text-decoration: none;
-    margin-left: 20px;
-    font-weight: 600
+    margin-left: 18px;
+    font-size: 13px;
 }
 
 nav a:hover {
-    color: #f59e0b
+    text-decoration: underline;
+    color: #ffdd77;
 }
 
 .wrap {
-    max-width: 850px;
-    margin: 40px auto;
-    padding: 0 20px
+    max-width: 960px;
+    margin: 25px auto;
+    padding: 0 15px;
 }
 
 .card {
-    background: rgba(24, 12, 46, .8);
-    border: 1px solid rgba(168, 85, 247, .4);
-    padding: 28px;
-    border-radius: 14px;
-    margin-bottom: 22px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, .5)
+    background-color: #dbdbdb;
+    border: 1px solid #cccccc;
+    padding: 20px;
+    margin-bottom: 18px;
 }
 
-h1,
+h1 {
+    font-size: 20px;
+    color: #003366;
+    border-bottom: 2px solid #003366;
+    padding-bottom: 6px;
+    margin-top: 0;
+}
+
 h2 {
-    color: #d8b4fe;
-    margin-top: 0
+    font-size: 16px;
+    color: #333333;
+    margin-top: 0;
 }
 
 .grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 20px
+    gap: 15px;
+}
+
+.btnEdit{
+    color: #003366;
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-weight: bold;
+    margin-left: auto;
+}
+
+.btnDelete {
+    color: red;
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-weight: bold;
+    margin-left: auto;
 }
 
 .btn {
     display: inline-block;
-    margin-top: 12px;
-    padding: 10px 20px;
-    background: linear-gradient(135deg, #7e22ce, #f59e0b);
-    color: #fff;
+    margin-top: 10px;
+    padding: 7px 14px;
+    background-color: #003366;
+    color: #ffffff;
     text-decoration: none;
-    border-radius: 8px;
+    font-size: 13px;
     font-weight: bold;
-    border: none;
-    cursor: pointer
+    border: 1px solid #002244;
+    cursor: pointer;
 }
 
-input,
-textarea {
+.btn:hover {
+    background-color: #004c99;
+    color: #ffffff;
+}
+
+input, textarea {
     width: 100%;
-    padding: 10px;
-    margin: 8px 0;
-    border-radius: 8px;
-    border: 1px solid #581c87;
-    background: #0d0618;
-    color: #fff;
-    box-sizing: border-box
+    padding: 7px;
+    margin: 5px 0 12px 0;
+    border: 1px solid #999999;
+    background-color: #ffffff;
+    color: #000000;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+input:focus, textarea:focus {
+    background-color: #fffff0;
+    border-color: #003366;
+    outline: none;
 }
 
 .post {
-    border-left: 4px solid #f59e0b
+    border-left: 4px solid #cc9900;
+    background-color: #fafafa;
 }
 
 .meta {
-    font-size: .82em;
-    color: #a8a2ae;
-    margin-bottom: 8px
+    font-size: 12px;
+    color: #666666;
+    margin-bottom: 6px;
 }
 
 .logo {
-    height: auto;
-    width: 100%;
+    max-height: 500px;
+    width: auto;
 }
