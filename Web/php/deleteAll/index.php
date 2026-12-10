@@ -1,7 +1,7 @@
 <?php
 
 $host = 'localhost';
-$db   = 'eklipse_db';
+$db   = 'eklipse_intranet';
 $user = 'root';
 $pass = '';
 $charset = 'utf8mb4';
@@ -24,7 +24,7 @@ try {
 $raw = stripslashes($_POST['param']);
 $param = json_decode($raw);
 
-$sql = "DELETE FROM egunerokoa WHERE id = ?";
+$sql = "DELETE FROM iruzkinak WHERE id = ?";
 $stmt = $pdo->prepare($sql);
 $stmt->bindParam(1, $param->id, PDO::PARAM_INT);
 $stmt->execute();

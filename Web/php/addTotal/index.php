@@ -1,6 +1,8 @@
 <?php
+session_start();
+
 $host = 'localhost';
-$db   = 'eklipse_db';
+$db   = 'eklipse_intranet';
 $user = 'root';
 $pass = '';
 $charset = 'utf8mb4';
@@ -23,10 +25,13 @@ try {
 $raw = stripslashes($_POST['param']);
 $param = json_decode($raw);
 
-$sql = "INSERT INTO egunerokoa (eguna, dirua) VALUES (:eguna, :dirua)";
+$erabiltzaile_id = $_SESSION['id'];
+
+$sql = "INSERT INTO iruzkinak (erabiltzaile_id, izenburua, edukia) VALUES (:erabiltzaile_id, :izenburua, :edukia)";
 $stmt = $pdo->prepare($sql);
-$stmt->bindParam(':eguna', $param->eguna, PDO::PARAM_STR);
-$stmt->bindParam(':dirua', $param->dirua, PDO::PARAM_STR);
+$stmt->bindParam(':erabiltzaile_id', $erabiltzaile_id, PDO::PARAM_INT);
+$stmt->bindParam(':izenburua', $param->izenburua, PDO::PARAM_STR);
+$stmt->bindParam(':edukia', $param->edukia, PDO::PARAM_STR);
 $stmt->execute();
 
 $rowsAffected = $stmt->rowCount();

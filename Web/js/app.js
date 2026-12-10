@@ -16,7 +16,7 @@ function getAll() {
                 const ul = document.getElementById("idGuztira");
 
                 for (var i = 0; i < response.data.length; i++) {
-                    document.getElementById('idGuztira').innerHTML += "<li> <strong># " + response.data[i].id + "</strong> | Eguna: " + response.data[i].eguna + " | Dirua: " + response.data[i].dirua + "€<button class='btnEdit' type='button' onclick='editEntry(" + response.data[i].id + ")'> Editatu </button> <button class='btnDelete' type='button' onclick='deleteEntry(" + response.data[i].id + ")'> Kendu </button></li>";
+                    document.getElementById('idGuztira').innerHTML += "<li> <strong># " + response.data[i].id + "</strong> <div><p>Izenburua: <b>" + response.data[i].izenburua + "</b></p><p>Edukia: " + response.data[i].edukia + "</p></div><button class='btnEdit' type='button' onclick='editEntry(" + response.data[i].id + ")'> Editatu </button> <button class='btnDelete' type='button' onclick='deleteEntry(" + response.data[i].id + ")'> Kendu </button></li>";
                 }
             }
         })
@@ -25,17 +25,17 @@ function getAll() {
 
 // 2. AÑADIR NUEVO DATO
 function addEntry() {
-    const eguna = document.getElementById("inEguna").value.trim();
-    const dirua = document.getElementById("inDirua").value.trim();
+    const izenburua = document.getElementById("inIzenburua").value.trim();
+    const edukia = document.getElementById("inEdukia").value.trim();
 
-    if (!eguna || !dirua) {
+    if (!izenburua || !edukia) {
         alert("Kanpoak bete.");
         return;
     }
 
     var paramData = {
-        'eguna': eguna,
-        'dirua': dirua
+        'izenburua': izenburua,
+        'edukia': edukia
     };
 
     const formData = new FormData();
@@ -79,20 +79,20 @@ function deleteEntry(id) {
 
 // 4. EDITAR DATO
 function editEntry(id) {
-    const newEguna = prompt("'eguna'rentzat balio berdina idatzi:");
-    if (newEguna === null) return;
-    const newDirua = prompt("'dirua'rentzat balio berdina idatzi:");
-    if (newDirua === null) return;
+    const newTitulu = prompt("'izenburua'rentzat balio berdina idatzi:");
+    if (newTitulu === null) return;
+    const newEdukia = prompt("'edukia'rentzat balio berdina idatzi:");
+    if (newEdukia === null) return;
 
-    if (newEguna.trim() === "" && newDirua.trim() === "") {
+    if (newTitulu.trim() === "" && newEdukia.trim() === "") {
         alert("Ez duzu daturik sartu aldatzeko.");
         return;
     }
 
     var paramData = {
         'id': id,
-        'eguna': newEguna,
-        'dirua': newDirua
+        'izenburua': newTitulu,
+        'edukia': newEdukia
     };
 
     const formData = new FormData();

@@ -18,7 +18,7 @@ if (isset($_SESSION['bloqueo_hasta'])) {
 }
 
 $host = 'localhost';
-$db   = 'eklipse_db'; // Datu basearen izenarekin aldatu
+$db   = 'eklipse_intranet'; // Datu basearen izenarekin aldatu
 $user = 'root';
 $pass = '';
 $charset = 'utf8mb4';
@@ -39,19 +39,20 @@ try {
 }
 
 // 2. Formularioaren datuak jaso
-$usuario = $_POST['usuario'] ?? '';
-$password = $_POST['password'] ?? '';
+$usuario = $_POST['erabiltzailea'] ?? '';
+$password = $_POST['pasahitza'] ?? '';
 
 // 3. SQL kontsulta prestatzen dugu erabiltzailea eta pasahitza egiaztatzeko
-$stmt = $pdo->prepare("SELECT id, usuario, password FROM usuarios WHERE usuario = ?");
+$stmt = $pdo->prepare("SELECT id, erabiltzailea, pasahitza FROM erabiltzaileak WHERE erabiltzailea = ?");
 $stmt->execute([$usuario]);
 $fila = $stmt->fetch();
 
 // 4. Erabiltzaile eta pasahitza egiaztatu
-if ($fila && $password === $fila['password']) {
+if ($fila && $password === $fila['pasahitza']) {
     $_SESSION['intentos_fallidos'] = 0;
     unset($_SESSION['bloqueo_hasta']);
-    $_SESSION['usuario'] = $fila['usuario'];
+    $_SESSION['id'] = $fila['id'];
+    $_SESSION['erabiltzailea'] = $fila['erabiltzailea'];
 
     echo json_encode(['status' => 'success']);
     $pdo = null;
@@ -68,10 +69,10 @@ if ($_SESSION['intentos_fallidos'] >= 3) {
         'seconds' => 30
     ]);
 } else {
-    $quedan = 3 - $_SESSION['intentos_fallidos'];
+    $falta = 3 - $_SESSION['intentos_fallidos'];
     echo json_encode([
         'status' => 'error',
-        'msg' => "Usuario o contraseña incorrectos. Te quedan $quedan intento(s)."
+        'msg' => "Erabiltzaile edo pasahitza ez da zuzena. $falta saiakera geratzen dira."
     ]);
 }
 

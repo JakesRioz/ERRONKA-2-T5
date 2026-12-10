@@ -2,7 +2,7 @@
 session_start();
 
 // login gabe, buetla login.html - ra
-if (!isset($_SESSION['usuario'])) {
+if (!isset($_SESSION['erabiltzailea'])) {
     header("Location: login.html");
     exit();
 }

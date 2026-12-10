@@ -14,7 +14,7 @@
             <div class="brand">
                 <span>EKLIPSE</span>
                 <small>Intranet — Kaixo,
-                    <?php echo htmlspecialchars($_SESSION['usuario']); ?>
+                    <?php echo htmlspecialchars($_SESSION['erabiltzailea']); ?>
                 </small>
             </div>
             <div class="session-actions">
@@ -46,11 +46,11 @@
             <!-- Columna 2: Formulario para añadir -->
             <div class="card" id="idTotalAdd">
                 <h2>Datu berriak sartu</h2>
-                <label for="inEguna">Eguna:</label>
-                <input type="text" id="inEguna" placeholder="Ej: Astelehena">
+                <label for="inIzenburua">Izenburua:</label>
+                <input type="text" id="inIzenburua" placeholder="Ej: Gertakaeraren izenburua">
 
-                <label for="inDirua">Dirua:</label>
-                <input type="number" step="0.01" id="inDirua" placeholder="Ej: 150.50">
+                <label for="inEdukia">Edukia:</label>
+                <input type="text" id="inEdukia" placeholder="Ej: Hau da eguneko edukia">
 
                 <button type="button" id="btnAdd" class="btn">Gehitu</button>
             </div>

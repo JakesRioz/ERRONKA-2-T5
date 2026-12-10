@@ -1,6 +1,6 @@
 <?php
 $host = 'localhost';
-$db   = 'eklipse_db';
+$db   = 'eklipse_intranet';
 $user = 'root';
 $pass = '';
 $charset = 'utf8mb4';
@@ -15,7 +15,7 @@ $options = [
 
 try {
     $pdo = new PDO($dsn, $user, $pass, $options);
-    $sql = "SELECT * FROM egunerokoa ORDER BY id DESC";
+    $sql = "SELECT * FROM iruzkinak ORDER BY id DESC";
     $stmt = $pdo->prepare($sql);
     $stmt->execute();
     $datuak = $stmt->fetchAll();

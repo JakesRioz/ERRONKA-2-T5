@@ -1,7 +1,7 @@
 <?php
 
 $host = 'localhost';
-$db   = 'eklipse_db';
+$db   = 'eklipse_intranet';
 $user = 'root';
 $pass = '';
 $charset = 'utf8mb4';
@@ -26,23 +26,23 @@ $param = json_decode($raw);
 
 $pdo = new PDO($dsn, $user, $pass, $options);
 
-$eguna = $param->eguna ?? '';
-$dirua = $param->dirua ?? '';
+$izenburua = $param->izenburua ?? '';
+$edukia = $param->edukia ?? '';
 $id    = $param->id ?? '';
 
-if ($eguna !== '' && $dirua !== '') {
-    $sql = "UPDATE egunerokoa SET eguna = :eguna, dirua = :dirua WHERE id = :id";
+if ($izenburua !== '' && $edukia !== '') {
+    $sql = "UPDATE iruzkinak SET izenburua = :izenburua, edukia = :edukia WHERE id = :id";
     $stmt = $pdo->prepare($sql);
-    $stmt->bindParam(':eguna', $eguna, PDO::PARAM_STR);
-    $stmt->bindParam(':dirua', $dirua, PDO::PARAM_STR);
-} elseif ($eguna !== '') {
-    $sql = "UPDATE egunerokoa SET eguna = :eguna WHERE id = :id";
+    $stmt->bindParam(':izenburua', $izenburua, PDO::PARAM_STR);
+    $stmt->bindParam(':edukia', $edukia, PDO::PARAM_STR);
+} elseif ($izenburua !== '') {
+    $sql = "UPDATE iruzkinak SET izenburua = :izenburua WHERE id = :id";
     $stmt = $pdo->prepare($sql);
-    $stmt->bindParam(':eguna', $eguna, PDO::PARAM_STR);
-} elseif ($dirua !== '') {
-    $sql = "UPDATE egunerokoa SET dirua = :dirua WHERE id = :id";
+    $stmt->bindParam(':izenburua', $izenburua, PDO::PARAM_STR);
+} elseif ($edukia !== '') {
+    $sql = "UPDATE iruzkinak SET edukia = :edukia WHERE id = :id";
     $stmt = $pdo->prepare($sql);
-    $stmt->bindParam(':dirua', $dirua, PDO::PARAM_STR);
+    $stmt->bindParam(':edukia', $edukia, PDO::PARAM_STR);
 }
 $stmt->bindParam(':id', $id, PDO::PARAM_STR);
 $stmt->execute();
