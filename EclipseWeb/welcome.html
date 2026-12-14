@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eklipse</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-top">
+            <div class="brand">
+                <span>ECLIPSE</span>
+                <small>Intranet — Kaixo,
+                    <?php echo htmlspecialchars($_SESSION['erabiltzailea']); ?>
+                </small>
+            </div>
+            <div class="session-actions">
+                <a href="logout.php">Saioa itxi</a>
+            </div>
+        </div>
+
+        <nav class="header-links">
+            <a href="intranet.php" class="innerlink">Datuen orria</a>
+            <a href="[http://192.168.0.2](http://192.168.0.2)" class="innerlink">GLPI orria</a>
+        </nav>
+    </header>
+
+    <main class="wrap">
+        <div class="card">
+            <h1>Ongi Etorri Intranetera</h1>
+            <p class="meta">Hau intranetaren orri nagusia da.</p>
+        </div>
+
+        <div class="card">
+            <img src="../img/Eklipse Disco (2).jpg" class="logo">
+        </div>
+    </main>
+</body>
+
+</html>

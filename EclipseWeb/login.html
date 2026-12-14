@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Eklipse</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Usamos .wrap para centrar el contenido y darle margen superior -->
+    <div class="wrap" style="max-width: 450px;">
+        
+        <!-- Usamos .card para darle el fondo oscuro, borde morado y sombra -->
+        <div class="card">
+            <h2>Ireki saioa</h2>
+            
+            <form id="loginForm" action="php/login.php" method="POST">
+                <label for="usuario">Erabiltzailea:</label>
+                <input type="text" id="usuario" name="erabiltzailea" required>
+
+                <label for="password">Pasahitza:</label>
+                <input type="password" id="password" name="pasahitza" required>
+
+                <p id="loginMsg" style="color: #ff6b6b; font-size: 0.9rem; margin: 10px 0;"></p>
+
+                <!-- Usamos .btn para darle el degradado morado/ámbar -->
+                <button type="submit" id="btnLogin" class="btn" style="width: 100%;">Sartu</button>
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        fetch("php/encrypt.php");
+        const form = document.getElementById("loginForm");
+        const btn = document.getElementById("btnLogin");
+        const msg = document.getElementById("loginMsg");
+        const inputs = form.querySelectorAll("input");
+        let timer = null;
+
+        function iniciarCuentaAtras(segundos) {
+            clearInterval(timer);
+            btn.disabled = true;
+            btn.style.opacity = "0.5";
+            btn.style.cursor = "not-allowed";
+            inputs.forEach(inp => inp.disabled = true);
+
+            let restantes = segundos;
+            msg.textContent = `Demasiados intentos fallidos. Espera ${restantes}s...`;
+
+            timer = setInterval(() => {
+                restantes--;
+                if (restantes > 0) {
+                    msg.textContent = `Saiakera oker gehiegi. Itxaron ${restantes}s...`;
+                } else {
+                    clearInterval(timer);
+                    btn.disabled = false;
+                    btn.style.opacity = "1";
+                    btn.style.cursor = "pointer";
+                    inputs.forEach(inp => inp.disabled = false);
+                    msg.textContent = "";
+                }
+            }, 1000);
+        }
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const formData = new FormData(form);
+
+            fetch("php/login.php", {
+                method: "POST",
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === "success") {
+                    window.location.href = "php/welcome.php";
+                } else if (data.status === "blocked") {
+                    iniciarCuentaAtras(data.seconds);
+                } else {
+                    msg.textContent = data.msg;
+                }
+            })
+            .catch(() => {
+                msg.textContent = "Serbitzariarekin konektatzean errorea.";
+            });
+        });
+    });
+    </script>
+</body>
+</html>

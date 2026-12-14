@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eklipse</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-top">
+            <div class="brand">
+                <span>EKLIPSE</span>
+                <small>Intranet — Kaixo,
+                    <?php echo htmlspecialchars($_SESSION['erabiltzailea']); ?>
+                </small>
+            </div>
+            <div class="session-actions">
+                <a href="logout.php">Saioa itxi</a>
+            </div>
+        </div>
+
+        <nav class="header-links">
+            <a href="welcome.php" class="innerlink">Ongi Etorri orria</a>
+            <a href="[http://192.168.0.2](http://192.168.0.2)" class="innerlink">GLPI orria</a>
+        </nav>
+    </header>
+
+    <main class="wrap">
+        
+        <div class="card">
+            <h1>Datuen orria</h1>
+            <p class="meta">Orri hau datuak ikusteko orria da.</p>
+        </div>
+
+        <div class="grid">
+            
+            <div class="card">
+                <h2>Datuen taula</h2>
+                <div id="idTotalGet"></div>
+            </div>
+
+            <div class="card" id="idTotalAdd">
+                <h2>Datu berriak sartu</h2>
+                <label for="inIzenburua">Izenburua:</label>
+                <input type="text" id="inIzenburua" placeholder="Ej: Gertakaeraren izenburua">
+
+                <label for="inEdukia">Edukia:</label>
+                <input type="text" id="inEdukia" placeholder="Ej: Hau da eguneko edukia">
+
+                <button type="button" id="btnAdd" class="btn">Gehitu</button>
+            </div>
+
+        </div>
+
+        <script src="../js/app.js"></script>
+    </main>
+</body>
+
+</html>
