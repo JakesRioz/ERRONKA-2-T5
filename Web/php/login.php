@@ -48,7 +48,7 @@ $stmt->execute([$usuario]);
 $fila = $stmt->fetch();
 
 // 4. Erabiltzaile eta pasahitza egiaztatu
-if ($fila && $password === $fila['pasahitza']) {
+if ($fila && password_verify($password, $fila['pasahitza'])) {
     $_SESSION['intentos_fallidos'] = 0;
     unset($_SESSION['bloqueo_hasta']);
     $_SESSION['id'] = $fila['id'];

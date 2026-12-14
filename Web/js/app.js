@@ -16,7 +16,7 @@ function getAll() {
                 const ul = document.getElementById("idGuztira");
 
                 for (var i = 0; i < response.data.length; i++) {
-                    document.getElementById('idGuztira').innerHTML += "<li> <strong># " + response.data[i].id + "</strong> <div><p>Izenburua: <b>" + response.data[i].izenburua + "</b></p><p>Edukia: " + response.data[i].edukia + "</p></div><button class='btnEdit' type='button' onclick='editEntry(" + response.data[i].id + ")'> Editatu </button> <button class='btnDelete' type='button' onclick='deleteEntry(" + response.data[i].id + ")'> Kendu </button></li>";
+                    document.getElementById('idGuztira').innerHTML += "<li> <strong># " + (i+1) + "</strong> <div><p>Izenburua: <b>" + response.data[i].izenburua + "</b></p><p>Edukia: " + response.data[i].edukia + "</p><p>Egilea: " + response.data[i].erabiltzailea + "</p></div><button class='btnEdit' type='button' onclick='editEntry(" + response.data[i].id + ")'> Editatu </button> <button class='btnDelete' type='button' onclick='deleteEntry(" + response.data[i].id + ")'> Kendu </button></li>";
                 }
             }
         })

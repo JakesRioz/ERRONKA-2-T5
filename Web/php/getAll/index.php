@@ -15,7 +15,7 @@ $options = [
 
 try {
     $pdo = new PDO($dsn, $user, $pass, $options);
-    $sql = "SELECT * FROM iruzkinak ORDER BY id DESC";
+    $sql = "SELECT * FROM iruzkinak INNER JOIN erabiltzaileak ON iruzkinak.erabiltzaile_id = erabiltzaileak.id ORDER BY iruzkinak.id DESC";
     $stmt = $pdo->prepare($sql);
     $stmt->execute();
     $datuak = $stmt->fetchAll();

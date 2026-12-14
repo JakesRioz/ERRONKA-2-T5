@@ -31,6 +31,7 @@
 
     <script>
     document.addEventListener("DOMContentLoaded", () => {
+        fetch("php/encrypt.php");
         const form = document.getElementById("loginForm");
         const btn = document.getElementById("btnLogin");
         const msg = document.getElementById("loginMsg");
@@ -50,7 +51,7 @@
             timer = setInterval(() => {
                 restantes--;
                 if (restantes > 0) {
-                    msg.textContent = `Demasiados intentos fallidos. Espera ${restantes}s...`;
+                    msg.textContent = `Saiakera oker gehiegi. Itxaron ${restantes}s...`;
                 } else {
                     clearInterval(timer);
                     btn.disabled = false;
@@ -81,7 +82,7 @@
                 }
             })
             .catch(() => {
-                msg.textContent = "Error al conectar con el servidor.";
+                msg.textContent = "Serbitzariarekin konektatzean errorea.";
             });
         });
     });
