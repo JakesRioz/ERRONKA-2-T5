@@ -6,7 +6,7 @@ Dokumentu honetan **Eklipse Nightclub** diskotekaren barne-kudeaketarako (Intran
 
 ## 1. Arkitektura Orokorra eta Urruneko Atzipena
 
-Proiektu honetan azpiegitura bi zerbitzari-ingurunetan banatzea erabaki dugu segurtasuna eta eskalagarritasuna bermatzeko:
+Proiektu honetan azpiegitura bi zerbitzari-ingurunetan banatzea erabaki dugu segurtasuna eta eskalagarritasuna bermatzeko: PROXMOX baten barruan dugu eta urrunetik egiten dugu atzipena.
 
 * **Datu-base zerbitzaria (`192.168.0.2`):** MariaDB zerbitzua ostatatzen du (`eklipse_intranet` datu-basea).
 * **Web-zerbitzaria (`192.168.0.4`):** Apache VirtualHost bat konfiguratu dugu Intraneteko PHP aplikazioa zerbitzatzeko (`/var/www/intranet`).
