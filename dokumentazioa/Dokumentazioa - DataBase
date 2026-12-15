@@ -10,7 +10,7 @@ Proiektu honetan azpiegitura bi zerbitzari-ingurunetan banatzea erabaki dugu seg
 * **Datu-base zerbitzaria (`192.168.0.2`):** MariaDB zerbitzua ostatatzen du (`eklipse_intranet` datu-basea).
 * **Web-zerbitzaria (`192.168.0.4`):** Apache VirtualHost bat konfiguratu dugu Intraneteko PHP aplikazioa zerbitzatzeko (`/var/www/intranet`).
 
-> **[TXERTATU HEMEN 1. IRUDIA]:** *Proxmox inguruneko zerbitzari birtualen antolaketa (102 GLPI/MariaDB zerbitzaria eta bezero-makinak).*
+> **[/img/01_proxmox_zerbitzariak.png]:** *Proxmox inguruneko zerbitzari birtualen antolaketa (102 GLPI/MariaDB zerbitzaria eta bezero-makinak).*
 
 ### Nola gaitu dugu urruneko atzipena?
 Modu lehenetsian, MariaDB-k makina lokaletik (`127.0.0.1`) datozen konexioak soilik onartzen ditu. Beste ekipoetatik (web-zerbitzaritik edo DBeaver kudeaketa-tresnatik) konektatzeko, pauso hauek jarraitu ditugu:
