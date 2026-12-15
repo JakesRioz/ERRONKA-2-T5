@@ -235,7 +235,7 @@ DELIMITER ;
 
 ---
 
-## 7. Laburpena
+## 7. Datu baseetan egindakoaren laburpen motza:
 
 Inplementatutako arkitekturari esker, **`eklipse_intranet`** datu-baseak segurtasun-geruza osoa betetzen du:
 
