@@ -3,18 +3,8 @@
 **Goi Mailako Lanbide Heziketa · Hardware (HW) Atala**
 
 *Ingurune-sentsoreen sarea, NAS RAID 5 biltegiratzea, babes-kopien sistema eta azpiegitura-inbentarioaren inplementazioa*
-
-Memoria tekniko honetan proiektuaren **Hardware (HW)** arloan garatu eta inplementatu ditugun azpiegitura, sistema eta prozedura guztiak zehazten dira. Kalifikazio-errubrikaren helburuak oinarri hartuta, hiru Ikasketa Emaitzetan (IE1, IE3 eta IE4) banatutako soluzioak muntatu, konfiguratu eta dokumentatu ditugu maila aurreratua lortzeko.
-
-| Kodea | Ikasketa Emaitza | Pisua | Inplementatutako Soluzioa |
-| :--- | :--- | :---: | :--- |
-| **IE1** | Inguruneko datuak jasotzea eta hari gabeko komunikazioa ezartzea. | **% 14,0** | ESP32 mikrokontrolagailua **4 ingurune-sentsorerekin** eta datuen bidalketa bikoitza **WiFi eta Bluetooth** bidez. |
-| **IE3** | Hardware RAID muntaia, segurtasun-kopien plana eta babes-kopiak egiteko softwarea. | **% 20,0** | **RAID 5** arkitektura duen NAS zerbitzaria, **segurtasun-kopien plana** eta **software libreko** babes-kopia sistema automatizatua. |
-| **IE4** | Enpresako hardware/software inbentario automatikoa eta Hot-Swap gailuak. | **% 14,0** | Urruneko inbentario-sistema **asteroko exekuzio automatikoarekin** eta Hot-Swap gailuen **aurrekontu eta inplementazio-plana**. |
-
 ---
-
-## 1. Atala (IE1 — % 14,0): Sentsore Sarea eta Hari Gabeko Komunikazioa
+## 1. Atala: Sentsore Sarea eta Hari Gabeko Komunikazioa
 
 Atal honetan inguruneko aldagai fisikoak denbora errealean neurtzen dituen gailu-sare bat garatu dugu, jasotako datuak kablerik gabe zerbitzari zentralera bidaltzeko.
 
@@ -30,12 +20,13 @@ Atal honetan inguruneko aldagai fisikoak denbora errealean neurtzen dituen gailu
 
 ---
 
-## 2. Atala (IE3 — % 20,0): Hardware RAID eta Segurtasun Kopien Sistema
+## 2. Atala: Hardware RAID eta Segurtasun Kopien Sistema
 
 Zerbitzariaren erabilgarritasuna eta datuen osotasuna bermatzeko, akatsen aurrean erresistentea den biltegiratze-sistema bat eta babes-kopien azpiegitura osoa ezarri ditugu.
 
 ![NAS zerbitzaria RAID 5 disko-konfigurazioarekin eta babes-kopien sistemarekin](img/nas_raid5_backups.jpg)
 *2. Irudia: Guk konfiguratutako NAS biltegiratze-zerbitzaria RAID 5 arkitekturarekin eta babes-kopia automatizatuekin.*
+
 ## 3.1 Babes-kopiak
 
 Proxmoxeko makina guztien kopia egunero egiten da NASera. NASak OpenMediaVault eta RAID 5 ditu (3 × 500 GB).
@@ -93,7 +84,7 @@ Helbide zaharreko muntaketa zintzilik geratu zenez, umount -f -l egin genuen; on
 
 ---
 
-## 3. Atala (IE4 — % 14,0): Inbentario Automatizatua eta CPD Hardware Espezifikoa
+## 4. Atala: Inbentario Automatizatua eta CPD Hardware Espezifikoa
 
 Enpresako baliabide informatikoen kontrol zentralizatua eramateko eta datu-zentroaren (CPD) eraginkortasuna hobetzeko, urruneko inbentario-sistema bat eta erabilgarritasun handiko hardware-azterketa bat burutu ditugu.
 
