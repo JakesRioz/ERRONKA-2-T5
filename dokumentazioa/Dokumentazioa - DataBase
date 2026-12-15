@@ -19,7 +19,7 @@ Modu lehenetsian, MariaDB-k makina lokaletik (`127.0.0.1`) datozen konexioak soi
 2. **MariaDB-ren entzute-helbidea aldatzea (`bind-address`):** `/etc/mysql/mariadb.conf.d/50-server.cnf` fitxategian `bind-address = 0.0.0.0` ezarri dugu eta zerbitzua berrabiarazi dugu (`sudo systemctl restart mariadb`), `3306` portua sare lokalera irekitzeko.
 3. **Host bidezko sarbide-kontrola:** `root` erabiltzailea saretik blokeatuta mantendu dugu, eta IP zehatzetara mugatutako erabiltzaileak sortu ditugu (`@'192.168.0.4'` eta `@'192.168.0.%'`).
 
-> **[TXERTATU HEMEN 2. IRUDIA]:** *Netplan sare-konfigurazioa (`ip a` komandoaren irteera `192.168.0.2` eta `192.168.0.4` helbideekin).*
+> **[dokumentazioa/img/02_sarea_ip_konfigurazioa.png]:** *Netplan sare-konfigurazioa (`ip a` komandoaren irteera `192.168.0.2` eta `192.168.0.4` helbideekin).*
 
 > **[TXERTATU HEMEN 3. IRUDIA]:** *Apache VirtualHost konfigurazioa (`192.168.0.4:80`) web-zerbitzaria martxan jartzeko.*
 
