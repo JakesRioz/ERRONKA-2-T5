@@ -133,7 +133,7 @@ cd / && umount /mnt/copias-wp
 
 [GitHub esteka](https://github.com/users/JakesRioz/projects/6/views/4)  
 Roadmap horrela ipini, mesedez.  
-![GitHub Roadman Konfigurazioa][img/43]
+![GitHub Roadman Konfigurazioa][img/43.png]
 
 ## GitHub PROJECTen planifikazioa
 
