@@ -1,25 +1,6 @@
-# 🪩 Eklipse Nightclub — Datu-Basearen Dokumentazio Teknikoa (`eklipse_intranet`)
+#Eklipse Nightclub — Datu-Basearen Dokumentazio Teknikoa (`eklipse_intranet`)
 
 Dokumentu honetan **Eklipse Nightclub** diskotekaren barne-kudeaketarako (Intranet) MariaDB datu-basearen diseinua, segurtasun-arkitektura, ikuspegiak, rutinak eta auditoria-sistema azaltzen dira.
-
----
-
-## 📁 Errepositorioaren Egitura (GitHub)
-
-Irudiak behar bezala ikusteko, sortu `img/` izeneko karpeta bat errepositorioaren erroan eta gorde bertan zure pantaila-argazkiak izen hauekin:
-
-```text
-├── README.md
-└── img/
-    ├── 01_proxmox_azpiegitura.png      # (Captura de pantalla 2026-11-24 141146.png)
-    ├── 02_sarea_netplan.png            # (Captura de pantalla 2026-11-26 094121.png)
-    ├── 03_apache_virtualhost.png       # (Captura de pantalla 2026-11-24 142143.png)
-    ├── 04_erabiltzaileak_rolak.png     # (Captura de pantalla 2026-11-24 135744.png)
-    ├── 05_dbeaver_egitura.png          # (Captura de pantalla 2026-12-14 115803.png)
-    └── 06_mariadb_egiaztapena.png      # (Captura de pantalla 2026-11-26 102901.png)
-```
-
----
 
 ## 1. Arkitektura Orokorra eta Urruneko Atzipena
 
