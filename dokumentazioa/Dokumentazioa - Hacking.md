@@ -5,7 +5,7 @@
 Gure sarearen pentesting-a egiteko, taldeak makina zaurgarri bat prestatu du Proxmox-ekin: Windows 7 bat. Hutsetik instalatu eta konfiguratu dugu, ahultasun batzuekin gero probak egin ahal izateko.
 
 Sare Konexioa: Makina ipini dugu LAN sarean baina ez diogu internetari sarbiderik Default Gateway eta DNS hutsik utzita. Ip 192.168.2.40 ipini diogu, eta kali linuxari 192.168.2.15.  
-![][image1]
+![](img/75.png)
 
 Zerbitzuak eta zaurgarritasunak: Makinan zerbitzu hauek aktibatu ditugu: SMB (445 portua), RDP (3389 portua) eta RPC/NetBIOS (135 eta 139 portuak). 
 
@@ -15,7 +15,7 @@ Hauek dira prest utzi ditugun 3 zaurgarritasunak:
 2. Pasahitz ahula duen erabiltzailea: Administratzaile baimenak dituen kontu bat sortu dugu pasahitz erraz batekin (Admin123), indar gorriko erasoak probatzeko.  
 3. Suebakia itzalita eta RDP irekita: Windows-eko suebakia desgaitu dugu eta urruneko mahaigaina aktibatu dugu edozein ekipok konektatzeko aukera izan dezan.
 
-![][image2]
+![](img/76.png)
 
 ## Auditoriak egin
 
@@ -25,11 +25,11 @@ Informazio bilketa: Fase honetan eskaner-tresnak erabiltzen dira (hala nola Nmap
 
 Analisi eta sailkapena: Aurreko fasean aurkitutako ahultasun guztiak aztertu eta haien larritasunaren arabera sailkatzen dira. Sailkapen honek makina eta sistema bakoitzaren arrisku-maila zehazteko balio du eta lehentasunak ezar daitezke: hau da, jakin daiteke zein ahultasun konpondu behar diren lehenengo eta zein kalte eragin dezakeen bakoitzak. 
 
-![][image3]
+![](img/77.png)
 
-![][image4]
+![](img/78.png)
 
-![][image5]  
+![](img/79.png) 
 Aurkitutako ahultasunen analisia eta sailkapena (Windows 7 \- 192.168.2.40):
 
 Nmap-eko \--script vuln eskanerrarekin aurkitutako akatsak larritasunaren arabera sailkatu ditugu lehentasunak ezartzeko:
@@ -48,8 +48,8 @@ Post-ustiapena: Behin makina baten barruan egiten diren proben multzoa da. Fase 
 
 Aurreko faseetan detektatutako MS17-010 ahultasuna eta pasahitz ahula (Admin123) aprobetxatzeko, Kali Linux-eko Metasploit tresna erabili dugu (exploit/windows/smb/ms17\_010\_psexec). Helburuaren IP-a (192.168.2.40), gure IP erasotzailea (192.168.2.15) eta kredentzialak konfiguratu ondoren, erasoa exekutatu dugu (run) eta Meterpreter saio bat irekitzea lortu dugu SYSTEM baimenekin. 
 
-![][image6]  
-![][image7]
+![](img/80.png)
+![](img/81.png)
 
 Post-ustiapen frogak: Behin sistemaren barruan gaudela, ekintza hauek egin ditugu eragin daitekeen benetako kaltea neurtzeko:
 
@@ -57,7 +57,7 @@ Post-ustiapen frogak: Behin sistemaren barruan gaudela, ekintza hauek egin ditug
 * hashdump exekutatuta, makinan dauden erabiltzaile pasahitzen hash-ak atera ditugu.  
 * shell ireki eta Kalihack izeneko admin kontu berri bat sortu dugu (Administrators taldean) etorkizunean sarbidea ziurtatzeko.
 
-![][image8]
+![](img/82.png)
 
 Defentsa neurriak (Konponbideak):
 
