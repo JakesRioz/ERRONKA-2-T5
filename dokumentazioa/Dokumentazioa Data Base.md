@@ -187,7 +187,7 @@ END //
 DELIMITER ;
 ```
 
-![MariaDB kontsolan egindako egiaztapena (SHOW TABLES eta SHOW PROCEDURE STATUS), non taulak, ikuspegiak eta 4 prozedura biltegiratuak ikusten diren](img/06_prozedurak_eta_egiaztapena.png)
+![MariaDB kontsolan egindako egiaztapena (SHOW TABLES eta SHOW PROCEDURE STATUS), non taulak, ikuspegiak eta 4 prozedura biltegiratuak ikusten diren](img/mongodb_sentsoreak.jpg)
 
 ---
 
