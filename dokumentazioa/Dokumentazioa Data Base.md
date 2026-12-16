@@ -232,10 +232,131 @@ END //
 
 DELIMITER ;
 ```
+## 7. Datu basea Mongo DB Eklipse_Sentsoreak:
+Sentsoreen Datu-Basearen Dokumentazio Teknikoa (`eklipse_sentsoreak`)
+
+Dokumentu honetan **Eklipse Nightclub** diskotekako sentsoreen datuak jasotzeko, biltegiratzeko eta monitorizatzeko sortu dugun **MongoDB** datu-base ez-erlazionalaren (`eklipse_sentsoreak`) diseinua, konfigurazioa eta funtzionamendua azaltzen dira.
 
 ---
 
-## 7. Datu baseetan egindakoaren laburpen motza:
+##  Arkitektura Orokorra eta Helburua
+
+Proiektu honetan **Arduino UNO R4 WiFi** plaka baten bidez diskotekako ingurumen- eta segurtasun-parametroak denbora errealean kontrolatzeko sistema bat garatu dugu. Sentsoreek jasotzen dituzten neurketa guztiak biltegiratzeko eta historikoa gordetzeko **MongoDB** (NoSQL) datu-basea ezarri dugu.
+
+![Arduino muntaketa eta Eklipse enpresaren hasierako pantaila TFT pantailatxoan](img/arduino_logo_eklipse.jpg)
+
+### Zergatik aukeratu dugu MongoDB?
+
+* **Eskema malgua:** Sentsore bakoitzak neurketa-unitate eta datu-mota desberdinak bidaltzen ditu (`°C`, `dB`, `mg/L`, `%`) taula zurrunak aldatu behar izan gabe. Etorkizunean sentsore berriak gehitzen baditugu, bildumak automatikoki onartuko ditu.
+* **Idazketa-abiadura handia eta JSON/BSON formatua:** Arduinotik jasotako irakurketak JSON egiturarekin bidaltzen dira, eta MongoDB-k zuzenean gordetzen ditu bihurketa konplexurik egin gabe.
+* **Eskalagarritasuna:** Denboran zehar milaka erregistro kronologiko metatzeko eta kontsulta azkarrak egiteko prestatuta dago.
+
+---
+
+##  Nola sortu eta konfiguratu dugu datu-basea? (`mongosh` komandoak)
+
+Lehenik eta behin, **`EKLIPSE`** izeneko konexioa konfiguratu dugu gure MongoDB zerbitzarian, eta bertan **`eklipse_sentsoreak`** datu-basea eta **`sentsoreak`** bilduma (*collection*) sortu ditugu terminaleko komandoen bidez (`mongosh`):
+
+###  Datu-basea sortzea eta hautatzea
+
+```javascript
+// MongoDB kontsolan sartu
+mongosh
+
+// 'eklipse_sentsoreak' datu-basea sortu eta bertara sartu
+use eklipse_sentsoreak
+```
+
+###  Bilduma sortzea eta Arduinoko neurketak txertatzea
+
+Diskotekan instalatutako sentsore nagusien (`Tenperatura`, `Dezibelioak`, `Alkoholimetro Sentsorea`) egitura definitu eta datuak sartu ditugu `insertMany()` komandoa erabiliz:
+
+```javascript
+db.createCollection("sentsoreak")
+
+db.sentsoreak.insertMany([
+  {
+    sentsorea: "Tenperatura",
+    balioa: 21.5,
+    unitatea: "°C",
+    egoera: "normala",
+    data: "2026-10-13T13:45:00Z"
+  },
+  {
+    sentsorea: "Dezibelioak",
+    balioa: 58.4,
+    unitatea: "dB",
+    egoera: "normala",
+    data: "2026-10-13T13:45:00Z"
+  },
+  {
+    sentsorea: "Alkoholimetro Sentsorea",
+    balioa: 0,
+    unitatea: "mg/L",
+    egoera: "seguroa",
+    data: "2026-10-13T13:45:00Z"
+  }
+])
+```
+
+###  Datuak egiaztatzeko eta iragazteko kontsultak
+
+Datuak behar bezala gordetzen direla ziurtatzeko eta erregistro zehatzak bilatzeko, kontsulta hauek exekutatu ditugu:
+
+```javascript
+// Bildumako dokumentu guztiak ikusi
+db.sentsoreak.find().pretty()
+
+// Sentsore jakin baten neurketak iragazi (adibidez, Tenperatura)
+db.sentsoreak.find({ sentsorea: "Tenperatura" })
+
+// Egoera arriskutsuan edo ez-normalean dauden erregistroak bilatu
+db.sentsoreak.find({ egoera: { $nin: ["normala", "seguroa"] } })
+```
+
+---
+
+##  Dokumentuen Egitura (`eklipse_sentsoreak.sentsoreak`)
+
+Arduinok irakurketa bat egiten duen bakoitzean, dokumentu bat sortzen da `sentsoreak` bilduman honako eremu hauekin:
+
+| Eremua | Deskribapena | Adibidea |
+| :--- | :--- | :--- |
+| **`_id`** | MongoDB-k dokumentu bakoitzari automatikoki esleitzen dion identifikatzaile bakarra (`ObjectId`). | `ObjectId('6ace1a7ab79c040973640294')` |
+| **`sentsorea`** | Arduinora konektatutako sentsore fisikoaren izena. | `"Tenperatura"`, `"Dezibelioak"`, `"Alkoholimetro Sentsorea"` |
+| **`balioa`** | Sentsoreak une horretan neurtutako balio numerikoa. | `21.5`, `58.4`, `0` |
+| **`unitatea`** | Neurketaren unitate fisikoa. | `"°C"`, `"dB"`, `"mg/L"` |
+| **`egoera`** | Balioaren araberako egoera-adierazlea, alertak kudeatzeko. | `"normala"`, `"seguroa"` |
+| **`data`** | Datua jaso den une zehatza ISO 8601 formatuan (*timestamp*). | `"2026-10-13T13:45:00Z"` |
+
+---
+
+## Datuen Monitorizazioa: Pantailatxoa eta MongoDB Compass
+
+Sentsoreen datuak bi modutan monitorizatzen eta egiaztatzen ditugu:
+
+**Bertatik bertarako monitorizazioa (Pantailatxoa):** Arduino plakara konektatutako **TFT pantailatxo baten bidez**, sentsoreek unean-unean neurtzen dituzten balioak (tenperatura, hezetasuna eta soinua/dezibelioak) eta egoera orokorra (`NORMAL`) zuzenean ikus ditzakegu denbora errealean, ordenagailu batera sartu beharrik gabe. Gainera, urruneko agintearekin pantaila desberdinen artean nabigatu dezakegu.
+
+![Sentsoreen denbora errealeko balioen laburpena Arduino pantailatxoan](img/pantalla_resumen_sensores.jpg)
+
+**Historikoa eta auditoria (MongoDB Compass):** Irakurketa horiek guztiak `eklipse_sentsoreak` datu-basean gordetzen direnez, **MongoDB Compass** interfaze grafikoaren bidez dokumentu guztiak, eskemak eta indizeak kontsultatu eta aztertu ditzakegu.
+
+![MongoDB Compass eklipse_sentsoreak datu-basea eta Arduino sentsoreen dokumentuak](img/mongodb_sentsoreak.png)
+
+---
+
+## Laburpena
+
+Inplementatutako sistemari esker, **Eklipse Nightclub**-eko sentsoreen kudeaketa osoa lortu dugu:
+
+1. **Datu-bilketa automatikoa:** Arduinok tenperatura, hezetasuna, zarata-maila (dezibelioak) eta alkohol-sentsorearen datuak jasotzen ditu.
+2. **Denbora errealeko bistaratzea:** Pantailatxoaren bidez datuak zuzenean monitorizatzen ditugu uneoro.
+3. **Biltegiratze malgua (MongoDB):** Neurketa guztiak JSON dokumentu gisa gordetzen dira `eklipse_sentsoreak` datu-basean, edozein unetan kontsultatu eta auditatu ahal izateko.
+
+
+---
+
+## 8. Datu baseetan egindakoaren laburpen motza:
 
 Inplementatutako arkitekturari esker, **`eklipse_intranet`** datu-baseak segurtasun-geruza osoa betetzen du:
 
