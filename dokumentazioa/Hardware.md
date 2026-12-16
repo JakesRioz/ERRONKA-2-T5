@@ -8,7 +8,7 @@
 
 Atal honetan inguruneko aldagai fisikoak denbora errealean neurtzen dituen gailu-sare bat garatu dugu, jasotako datuak kablerik gabe zerbitzari zentralera bidaltzeko.
 
-![ESP32 mikrokontrolagailua lau sentsorerekin WiFi eta Bluetooth bidez zerbitzarira konektatuta](img/arduino_datos_completos.jpg)
+![ESP32 mikrokontrolagailua lau sentsorerekin WiFi eta Bluetooth bidez zerbitzarira konektatuta](img/pantalla_resumen_sensores.jpg)
 *1. Irudia: Guk muntatutako ESP32 plakaren arkitektura lau ingurune-sentsorerekin (tenperatura, hezetasuna, argia eta mugimendua) eta komunikazio bikoitzarekin.*
 
 ### Garatutako inplementazioa:
